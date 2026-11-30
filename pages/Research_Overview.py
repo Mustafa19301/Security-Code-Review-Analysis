@@ -95,53 +95,74 @@ st.write("")
 
 section_heading(
     "Gerrit data collection pipeline",
-    "The collection process combines the Gerrit REST API and Git.",
+    "From collecting review records to extracting code changes and preparing the modelling dataset.",
 )
 
 pipeline_steps = [
     (
         "01",
         "Gerrit Code Review Platform",
-        "Selected the Couchbase Java Client project.",
-        "Gerrit",
+        "Selected the Couchbase Java Client repository as the source of Gerrit code review data.",
+        "GERRIT",
     ),
     (
         "02",
         "Review Data Collection",
-        "Collected review records, revision information, general "
-        "review messages, and patch metadata.",
-        "Gerrit REST API",
+        "Used the Gerrit REST API to retrieve review records, change identifiers, revision information, commit references, general review messages, and available patch metadata.",
+        "GERRIT REST API",
     ),
     (
         "03",
-        "Code Diff Extraction",
-        "Fetched revisions using Git and compared code versions "
-        "to extract added and deleted code.",
-        "Git",
+        "Revision and Code Diff Extraction",
+        "Retrieved revision and commit information, then used Git to access and compare code versions to extract added and deleted code.",
+        "GIT",
     ),
     (
         "04",
-        "Data Processing",
-        "Cleaned records, expanded the security related dataset, "
-        "prepared classification labels, and retained revisions "
-        "with non-empty code diffs.",
-        "Python · Pandas",
+        "Dataset Processing and Expansion",
+        "Cleaned and consolidated collected records, prepared security classification labels, expanded the dataset to improve security wise example representation, and retained revisions with non empty code diffs.",
+        "PYTHON · PANDAS",
     ),
     (
         "05",
         "Feature Engineering",
-        "Generated TF-IDF text features and structured measurements "
-        "describing code changes. Additional features like Word2Vec embeddings and security sensitive API indicators.",
-        "Python · Scikit-learn",
+        "Prepared TF-IDF representations of code diffs and investigated additional approaches, including Word2Vec embeddings and security sensitive API indicators.",
+        "PYTHON · SCIKIT-LEARN",
     ),
     (
         "06",
         "Model Training and Evaluation",
-        "Compared class imbalance strategies using grouped "
-        "cross validation and evaluated model performance.",
-        "Scikit-learn · Imbalanced-learn",
+        "Compared classification approaches and class-imbalance strategies using grouped cross-validation, evaluating precision, recall, F1 score, and PR AUC.",
+        "SCIKIT-LEARN",
     ),
 ]
+
+for number, title, description, technology in pipeline_steps:
+    with st.container(border=True):
+        step_col, content_col = st.columns([1, 9])
+
+        with step_col:
+            st.markdown(
+                f"""
+                <div style="
+                    background: rgba(59,130,246,.14);
+                    color: #60A5FA;
+                    border-radius: 12px;
+                    padding: 10px 7px;
+                    text-align: center;
+                    font-weight: 750;
+                    font-size: .95rem;
+                ">
+                    {number}
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+        with content_col:
+            st.caption(technology)
+            st.markdown(f"**{title}**")
+            st.write(description)
 
 st.write("")
 
@@ -331,9 +352,10 @@ st.divider()
 section_heading("Research scope and interpretation")
 
 st.info(
-    "Our project CodeReview Sentinel is a research prototype intended to "
-    "support the identification of potentially security related "
-    "code changes. A security related prediction does not "
-    "independently confirm that a code change contains an "
-    "exploitable vulnerability but needs to be identified properly as it requires developer review."
+    "Our project is designed to "
+    "identify potentially security wise code review activity. "
+    "Its predictions do not independently establish the presence "
+    "of an exploitable vulnerability. Rather, they highlight "
+    "potentially relevant changes that may warrant further "
+    "investigation and developer review."
 )
