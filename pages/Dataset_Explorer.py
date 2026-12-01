@@ -361,8 +361,6 @@ def display_security_distribution(
 dataset_options = {
     "GitHub — Finalized Dataset": "github_final",
     "Gerrit — Finalized Dataset": "gerrit_expanded_final",
-    "Gerrit — Original Dataset": "gerrit_final",
-    "Gerrit — Structured Features": "gerrit_features",
 }
 
 choice_col, info_col = st.columns([1.2, 2])
@@ -890,8 +888,6 @@ csv_bytes = (
 download_names = {
     "github_final": "github_finalized_preview.csv",
     "gerrit_expanded_final": "gerrit_finalized_preview.csv",
-    "gerrit_final": "gerrit_original_preview.csv",
-    "gerrit_features": "gerrit_structured_features_preview.csv",
 }
 
 st.download_button(
