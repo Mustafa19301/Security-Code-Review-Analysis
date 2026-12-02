@@ -23,6 +23,10 @@ pages = {
             title="Dataset Explorer",
         ),
         st.Page(
+            "pages/Gerrit_Dataset_Collector.py",
+            title="Gerrit Dataset Collector",
+        ),
+        st.Page(
             "pages/Model_Performance.py",
             title="Model Performance",
         ),

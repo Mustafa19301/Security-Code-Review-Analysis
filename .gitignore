@@ -43,3 +43,9 @@ data/gerrit/couchbase_java_client/collected_pilot_backup/
 
 # Environment variables and local secrets
 .streamlit/secrets.toml
+
+# Temporary workspace for the general Gerrit collector
+src/data_collection/gerrit/program_collector/workspace/
+
+# Generated output from the general Gerrit collector
+src/data_collection/gerrit/program_collector/output/

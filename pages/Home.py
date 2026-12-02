@@ -64,17 +64,22 @@ cards = [
     ),
     (
         "03",
+        "Gerrit Dataset Collector",
+        "Collect Gerrit project reviews and construct dataset.",
+    ),
+    (
+        "04",
         "Model Performance",
         "Compare evaluation metrics while keeping the two datasets separate.",
     ),
     (
-        "04",
+        "05",
         "Code Review Analyzer",
         "Submit a Git diff to receive a security wise classification "
         "and identify potentially vulnerability changes.",
     ),
     (
-        "05",
+        "06",
         "Error Analysis",
         "Inspect false positives, false negatives and model limitations.",
     ),
