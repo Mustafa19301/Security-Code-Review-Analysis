@@ -1022,7 +1022,63 @@ if result:
 
     st.markdown("#### Score visualization")
 
-    st.progress(score)
+    score_percentage = max(0.0, min(score * 100, 100.0))
+
+    progress_color = (
+        "#22c55e"
+        if score_percentage < 50
+        else "#ef4444"
+    )
+
+    st.html(
+        f"""
+        <div style="
+            width: 100%;
+            padding: 8px 0 12px 0;
+        ">
+            <div style="
+                height: 18px;
+                width: 100%;
+                position: relative;
+                overflow: hidden;
+                border-radius: 20px;
+                background: #1e293b;
+                border: 1px solid rgba(148,163,184,0.2);
+            ">
+                <div style="
+                    height: 100%;
+                    width: {score_percentage:.4f}%;
+                    border-radius: 20px;
+                    background: {progress_color};
+                    box-shadow: 0 0 12px {progress_color}66;
+                    transition: width 0.5s ease;
+                "></div>
+
+                <div style="
+                    position: absolute;
+                    left: 50%;
+                    top: 0;
+                    height: 100%;
+                    width: 2px;
+                    background: white;
+                    opacity: 0.85;
+                "></div>
+            </div>
+
+            <div style="
+                display: flex;
+                justify-content: space-between;
+                margin-top: 8px;
+                color: #94a3b8;
+                font-size: 12px;
+            ">
+                <span>0%</span>
+                <span>50%</span>
+                <span>100%</span>
+            </div>
+        </div>
+        """
+    )
 
     st.caption(
         "This is the Logistic Regression model's estimated score "

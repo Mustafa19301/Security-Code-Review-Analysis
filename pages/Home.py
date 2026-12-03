@@ -26,20 +26,13 @@ st.markdown(
 
 st.write("")
 
-section_col1, section_col2, section_col3 = st.columns(3)
+section_col1, section_col2 = st.columns(2)
 
 with section_col1:
     metric_card("Research sources", "02", "GitHub and Gerrit")
 
 with section_col2:
     metric_card("Analysis approach", "Supervised ML", "Text based classification")
-
-with section_col3:
-    metric_card(
-        "Gerrit evaluation",
-        "5-fold",
-        "Stratified Group Cross-Validation",
-    )
 
 st.write("")
 st.markdown("## Explore the workspace")
