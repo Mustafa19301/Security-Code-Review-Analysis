@@ -344,18 +344,3 @@ for name, description in feature_comparison:
 
         with right:
             st.write(description)
-
-st.write("")
-
-st.divider()
-
-section_heading("Research scope and interpretation")
-
-st.info(
-    "Our project is designed to "
-    "identify potentially security wise code review activity. "
-    "Its predictions do not independently establish the presence "
-    "of an exploitable vulnerability. Rather, they highlight "
-    "potentially relevant changes that may warrant further "
-    "investigation and developer review."
-)
