@@ -1,4 +1,5 @@
 import sys
+import os
 import json
 import csv
 import importlib.util
@@ -275,22 +276,30 @@ def get_row_value(row, column, fallback=""):
 
 
 def get_dataset_row_count(csv_path):
+    """
+    Count the number of data rows in a CSV file.
 
-    try:
-        with open(
-            csv_path,
-            "r",
-            encoding="utf-8-sig",
-            newline="",
-        ) as csv_file:
+    Supports large fields such as code diffs that can exceed
+    Python's default CSV field-size limit.
+    """
 
-            return max(
-                0,
-                sum(1 for _ in csv.reader(csv_file)) - 1,
-            )
-
-    except (OSError, UnicodeError):
+    if not os.path.exists(csv_path):
         return 0
+
+    csv.field_size_limit(10 * 1024 * 1024)
+
+    with open(
+        csv_path,
+        "r",
+        newline="",
+        encoding="utf-8"
+    ) as csv_file:
+
+        row_count = sum(
+            1 for _ in csv.reader(csv_file)
+        ) - 1
+
+    return max(row_count, 0)
 
 page_header(
     "RESEARCH WORKFLOW",

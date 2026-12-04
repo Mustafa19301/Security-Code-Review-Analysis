@@ -49,38 +49,48 @@ class GerritAPI:
 
         except requests.exceptions.Timeout:
             raise GerritAPIError(
-                "The Gerrit server took too long to respond."
+                f"The Gerrit server took too long to respond.\n"
+                f"Requested URL: {url}"
             )
 
         except requests.exceptions.ConnectionError:
             raise GerritAPIError(
-                "Could not connect to the Gerrit server."
+                f"Could not connect to the Gerrit server.\n"
+                f"Requested URL: {url}"
             )
 
         except requests.exceptions.RequestException as error:
             raise GerritAPIError(
-                f"Request failed: {error}"
+                f"Request failed: {error}\n"
+                f"Requested URL: {url}"
             )
 
         if response.status_code == 404:
             raise GerritAPIError(
-                "The requested Gerrit resource was not found."
+                f"Gerrit returned HTTP 404.\n"
+                f"Requested URL: {response.url}\n"
+                f"Response: {response.text[:500]}"
             )
 
         if response.status_code == 401:
             raise GerritAPIError(
-                "Authentication is required to access this resource."
+                f"Authentication is required to access this resource.\n"
+                f"Requested URL: {response.url}\n"
+                f"Response: {response.text[:500]}"
             )
 
         if response.status_code == 403:
             raise GerritAPIError(
-                "Access denied by the Gerrit server."
+                f"Access denied by the Gerrit server.\n"
+                f"Requested URL: {response.url}\n"
+                f"Response: {response.text[:500]}"
             )
 
         if response.status_code >= 400:
             raise GerritAPIError(
-                f"Gerrit returned HTTP {response.status_code}: "
-                f"{response.text[:300]}"
+                f"Gerrit returned HTTP {response.status_code}.\n"
+                f"Requested URL: {response.url}\n"
+                f"Response: {response.text[:500]}"
             )
 
         # Gerrit REST responses begin with an anti-XSSI prefix.
@@ -94,8 +104,10 @@ class GerritAPI:
 
         except ValueError:
             raise GerritAPIError(
-                "Gerrit returned a response that could not "
-                "be parsed as JSON."
+                f"Gerrit returned a response that could not "
+                f"be parsed as JSON.\n"
+                f"Requested URL: {response.url}\n"
+                f"Response: {response_text[:500]}"
             )
 
     def get_project(self, project_name):
@@ -169,10 +181,6 @@ class GerritAPI:
             print(f"Review limit: {limit}")
 
         while True:
-
-            # Request only the number of reviews still needed.
-            # This prevents retrieving a full 100-review page
-            # when the user only requested a small sample.
             remaining = (
                 self.PAGE_SIZE
                 if limit is None
