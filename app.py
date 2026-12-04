@@ -34,10 +34,6 @@ pages = {
             "pages/Code_Review_Analyzer.py",
             title="Code Review Analyzer",
         ),
-        st.Page(
-            "pages/Error_Analysis.py",
-            title="Error Analysis",
-        ),
     ],
 }
 

@@ -25,16 +25,6 @@ st.markdown(
 )
 
 st.write("")
-
-section_col1, section_col2 = st.columns(2)
-
-with section_col1:
-    metric_card("Research sources", "02", "GitHub and Gerrit")
-
-with section_col2:
-    metric_card("Analysis approach", "Supervised ML", "Text based classification")
-
-st.write("")
 st.markdown("## Explore the workspace")
 
 st.markdown(
@@ -70,11 +60,6 @@ cards = [
         "Code Review Analyzer",
         "Submit a Git diff to receive a security wise classification "
         "and identify potentially vulnerability changes.",
-    ),
-    (
-        "06",
-        "Error Analysis",
-        "Inspect false positives, false negatives and model limitations.",
     ),
 ]
 
